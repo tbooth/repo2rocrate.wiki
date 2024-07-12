@@ -23,10 +23,20 @@ https://snakemake.readthedocs.io/en/stable/snakefiles/deployment.html#uploading-
 
 Devs are: @simleo
 
+# Report to RO-crate
 
+Initially started as an attempt in the iBOL Europe Hackathon to scrape the [report.html](https://snakemake.readthedocs.io/en/stable/snakefiles/reporting.html) from a Snakemake run for provenance info, specifically where
+the tools for a job are defined in a per-rule Conda env.yaml file.
 
-# 
+The initial approach of parsing the report.html could definitely be improved by using a Snakemake reporter plugin, and initial work in this direction has been committed to the repository. However, this will not address the fundamental issues noted by @tbrown91. That is, Snakemake makes only implicit connections between the jobs it runs and the tools it uses, so a bunch of assumptions need to be made. Perhaps mandating the use of (tool wrappers)[https://snakemake-wrappers.readthedocs.io/en/stable/] would be more effective? But it would also be much more restricting on workflow authors.
 
+Capturing full provenance is not necessary for WorkflowHub compatibility (WorkflowHub deals in workflow re-use, not recording the details of a specific workflow run) but there is going to be some overlap.
 
+Devs are: @douglowe, @tbrown91, @fbartusch
 
+# Other efforts
+
+In personal correspondence, Johannes mentioned that Maciek Bak might be working on something with creating RO-Crate output from a reporter plugin. I have no further info on this just now.
+
+Devs are: @AngryMaciek, @johanneskoester
 
