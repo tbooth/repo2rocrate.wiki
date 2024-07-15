@@ -16,14 +16,20 @@ research data with metadata (in a JSON-LD format).
 [Provenance Run Crate](https://www.researchobject.org/workflow-run-crate/profiles/provenance_run_crate/) is an extension of [Workflow Run Crate](https://www.researchobject.org/workflow-run-crate/profiles/0.5/workflow_run_crate/) which is in turn an extension of *Workflow RO-Crate*. Here we are capturing both the workflow (as would be shared in WorkflowHub) and the details of running the workflow (in Snakemake terms, the DAG) which is execution dependent.
 [ro-crate_snakemake_tooling](https://github.com/UoMResearchIT/ro-crate_snakemake_tooling/blob/main/Report_to_ROcrate.md) is a repo containing initial efforts to auto-extract the provenance information from a Snakemake workflow in a way that satisfies the *Provenance Run Crate* requirements.
 
-# repo2crate
+# RO-Crate software
+
+## repo2crate
+
+https://github.com/crs4/repo2rocrate
 
 This is not Snakemake specific and does not involve any Snakemake code. There is [some internal code](https://github.com/crs4/repo2rocrate/blob/main/repo2rocrate/snakemake.py) logic for parsing the Snakefile directly to obtain the language version, as well as inspecting the layout of files according to [the best practises](
 https://snakemake.readthedocs.io/en/stable/snakefiles/deployment.html#uploading-workflows-to-workflowhub).
 
 Devs are: @simleo
 
-# Report to RO-crate
+## Report to RO-crate
+
+https://github.com/UoMResearchIT/ro-crate_snakemake_tooling
 
 Initially started as an attempt in the iBOL Europe Hackathon to scrape the [report.html](https://snakemake.readthedocs.io/en/stable/snakefiles/reporting.html) from a Snakemake run for provenance info, specifically where
 the tools for each job are defined in a per-rule Conda env.yaml file.
@@ -34,13 +40,13 @@ Capturing full provenance is not necessary for WorkflowHub compatibility (Workfl
 
 Devs are: @douglowe, @tbrown91, @fbartusch
 
-# Other efforts
+## Other efforts
 
 In personal correspondence, Johannes mentioned that Maciek Bąk might be working on something with creating RO-Crate output from a reporter plugin. I have no further info on this just now, so my assumption was that nothing was started.
 
 Devs are: @AngryMaciek, @johanneskoester
 
-I've had an initial play with making a reporter plugin. Having some familiarity with Snakemake internals, I think I understand how to make these work effectively. I quickly discovered that my test plugin *does* run on a Snakemake `--dry-run`, which might well be useful for any kind of exporter. No need to actually run the DAG just to export it!
+I've had an initial play with making a reporter plugin. Having some familiarity with Snakemake internals, I think I understand how to make these work effectively. I quickly discovered that my test plugin *does* run on a Snakemake `--dry-run`, which might well be useful for any kind of exporter; no need to actually run the DAG just to export it!
 
 # What should I usefully be doing?
 
