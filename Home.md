@@ -1,1 +1,3 @@
-Welcome to the repo2rocrate wiki!
+Contents:
+
+[[RO-Crate Notes|Snakemake RO‐Crate Compatibility]]
